@@ -4,7 +4,11 @@ A full-stack web app for a small distributor to manage **products, stock, suppli
 
 **Stack:** Angular 21 (standalone components, signals) · Node.js · Express 5 · TypeScript · PostgreSQL
 
-> **Live demo:** _link added after deployment_. Use the **Admin** or **Staff** demo button on the login page.
+> **Live demo:** https://dharicanwerks.github.io/stockflow/ (click **Admin** or **Staff** on the login page)
+>
+> The API runs on a free Render instance that sleeps when idle, so the **first login can take 30-60 seconds** while it wakes up.
+
+**Hosting:** Angular on GitHub Pages · Express API on Render · PostgreSQL on Neon
 
 ---
 
