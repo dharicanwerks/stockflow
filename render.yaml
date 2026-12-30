@@ -1,0 +1,24 @@
+# Render Blueprint: creates the StockFlow API as a free web service.
+services:
+  - type: web
+    name: stockflow-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false            # Render asks for this; paste the Neon connection string
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true    # Render creates a random secret
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGINS
+        value: https://dharicanwerks.github.io,http://localhost:4200
